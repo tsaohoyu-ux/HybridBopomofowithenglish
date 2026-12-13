@@ -1,4 +1,4 @@
-name: Build Windows EXE
+name: Build Windows PIME Module
 
 on:
   workflow_dispatch:
@@ -16,17 +16,20 @@ jobs:
           msystem: MINGW64
           install: mingw-w64-x86_64-gcc
 
-      - name: Compile static executable
+      - name: Compile core DLL and package PIME module
         shell: msys2 {0}
         run: |
           cd windows
-          g++ -std=c++17 -O2 -static -municode -mwindows win_ime_main.cpp EngineCore_win.cpp -o HybridBopomofoWin.exe -luser32 -lgdi32 -lgdiplus -limm32
-          mkdir -p dist
-          cp HybridBopomofoWin.exe dist/
-          cp phrase_dict_weighted.txt dist/
+          g++ -std=c++17 -O2 -shared -static -static-libgcc -static-libstdc++ c_api_wrapper.cpp EngineCore_win.cpp -o HybridBopomofoCore.dll
+          mkdir -p dist/hybrid_bopomofo
+          cp HybridBopomofoCore.dll dist/hybrid_bopomofo/
+          cp phrase_dict_weighted.txt dist/hybrid_bopomofo/
+          cp pime/ime.json dist/hybrid_bopomofo/
+          cp pime/__init__.py dist/hybrid_bopomofo/
+          cp pime/hybrid_bopomofo_ime.py dist/hybrid_bopomofo/
 
-      - name: Upload Windows ZIP
+      - name: Upload PIME Module ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: HybridBopomofo_WinApp
+          name: HybridBopomofo_PIME
           path: windows/dist/
