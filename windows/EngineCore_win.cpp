@@ -45,8 +45,8 @@ HybridBopomofoEngine::HybridBopomofoEngine() {
     const char* home = getenv("HOME");
     if (home) {
         std::string dir = std::string(home) + "/.config/HybridBopomofo";
-        mkdir((std::string(home) + "/.config").c_str(), 0755);
-        mkdir(dir.c_str(), 0755);
+        mkdir((std::string(home) + "/.config").c_str());
+        mkdir(dir.c_str());
         user_freq_path_ = dir + "/user_freq.txt";
     }
     initSampleDictionaries();
