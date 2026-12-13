@@ -1,0 +1,9 @@
+{
+  "name": "混合注音",
+  "version": "1.0",
+  "guid": "{7E3C9A21-4B68-4D1F-9E2A-5C8B0F1D3A77}",
+  "locale": "zh-TW",
+  "icon": "icon.ico",
+  "moduleName": "hybrid_bopomofo",
+  "serviceName": "HybridBopomofoTextService"
+}
