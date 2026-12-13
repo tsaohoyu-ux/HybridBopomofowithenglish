@@ -20,7 +20,7 @@ jobs:
         shell: msys2 {0}
         run: |
           cd windows
-          g++ -std=c++17 -O2 -static win_ime_main.cpp EngineCore_win.cpp -o HybridBopomofoWin.exe -luser32 -lgdi32 -limm32
+          g++ -std=c++17 -O2 -static -municode -mwindows win_ime_main.cpp EngineCore_win.cpp -o HybridBopomofoWin.exe -luser32 -lgdi32 -lgdiplus -limm32
           mkdir -p dist
           cp HybridBopomofoWin.exe dist/
           cp phrase_dict_weighted.txt dist/
