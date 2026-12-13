@@ -72,3 +72,12 @@
    sudo rm -rf "/Library/Input Methods/HybridBopomofo.app"
    ```
 3. 重新登出再登入 macOS（或重新開機），確保輸入法選單不再殘留項目。
+## windows 安裝與使用
+### 1. 安裝流程
+1. 前往releases 下載蹦解壓縮 'hybridbopomofo.zip'
+2. 點選install.bat(檔案名稱中文是批次檔案)
+3. 給予必要權限 
+4. 安裝完成
+解除安裝流程
+1.雙擊uninstall
+2.完成
