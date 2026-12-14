@@ -1,6 +1,6 @@
 # HybridBopomofo（混打注音）
 
-跨平台的繁體中文（大千注音）與英文混打輸入法，共用同一套 C++17 核心引擎（`EngineCore.cpp`）。macOS 版採 InputMethodKit 實作，Windows 版採低階鍵盤 Hook 實作，可在不頻繁切換系統輸入法的情況下進行中英混打，並保留單按 `Shift` 切換純英文模式的補救機制。
+跨平台的繁體中文（大千注音）與英文混打輸入法，共用同一套 C++17 核心引擎（`EngineCore.cpp`）。macOS 版採 InputMethodKit 實作，Windows 版用vs studio實作，可在不頻繁切換系統輸入法的情況下進行中英混打，並保留單按 `Shift` 切換純英文模式的補救機制。
 
 ## 功能特色
 
